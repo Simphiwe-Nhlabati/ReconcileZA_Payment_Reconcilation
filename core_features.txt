@@ -1,0 +1,65 @@
+
+```txt
+CORE_FEATURES.txt
+ReconcileZA — Core Features
+
+1) Authentication & Multi-tenancy
+- Login/signup
+- Company workspace (tenant)
+- Roles: Admin, Finance, Viewer
+- Invite team members
+
+2) Company & Bank Account Setup
+- Company profile settings
+- Add one or more bank accounts
+- Statement format mapping per bank (CSV/OFX mapping wizard)
+
+3) Customer Management
+- Create/edit customers
+- Tags/notes
+- Minimal PII fields (POPIA-aware)
+
+4) Invoice Management
+- Create invoices with line items
+- Import invoices from CSV
+- Statuses: Draft, Sent, Partially Paid, Paid, Overdue
+- Attach invoice PDF (optional)
+
+5) Bank Transaction Ingestion
+- Upload/import bank statements (CSV/OFX)
+- Normalization into canonical transaction schema
+- Duplicate import protection
+- Raw payload retention (for audit/debug)
+
+6) Matching Engine (Deterministic)
+- Auto-match by reference, amount, date window, customer history
+- Confidence scoring (optional)
+- Supports partial payments and split allocations
+- Rules for tolerances (bank fees/short pay) (optional)
+
+7) Review Queue
+- Unmatched transactions
+- Low-confidence/ambiguous matches
+- Exceptions: duplicate refs, over/under payments
+- Manual match/unmatch tooling
+- Notes and reason capture
+
+8) Real-Time Updates (WebSockets)
+- Live activity feed
+- Push events: import completed, match created, review required, alerts
+
+9) Alerts & Anomaly Flags
+- Duplicate references
+- Unusual large payments
+- Over/under payment anomalies
+- Suspicious patterns (basic rules)
+
+10) Reporting & Exports
+- Daily/weekly/monthly reconciliation summaries
+- Outstanding and overdue invoices reports
+- Export reconciled data to CSV (accounting hand-off)
+
+11) Audit & Compliance Basics
+- Audit log for sensitive actions (match/unmatch, invoice edits, role changes)
+- Tenant isolation enforcement in queries
+- Structured logging (request IDs)
